@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Course List</title>
+
+</head>
+
+<body>
+
+    <h1>All Courses</h1>
+
+    <a href="/add-course/">
+        Add Course
+    </a>
+
+    <hr>
+
+    {% for course in courses %}
+
+        <h2>
+            {{ course.title }}
+        </h2>
+
+        <p>
+            {{ course.description }}
+        </p>
+
+        <p>
+            Price : {{ course.price }}
+        </p>
+
+        <a href="/course/{{ course.id }}/">
+            View Details
+        </a>
+
+        <hr>
+
+    {% empty %}
+
+        <p>
+            No Courses Available
+        </p>
+
+    {% endfor %}
+
+</body>
+
+</html>
